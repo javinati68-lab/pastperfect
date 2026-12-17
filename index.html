@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Past Perfect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Typography */
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Shiny Blue Border Styling for all inputs, textareas, dropdowns */
+    .shiny-blue {
+      border: 2px solid #0ea5e9 !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 0 12px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .shiny-blue:focus {
+      outline: none !important;
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 0 18px rgba(37, 99, 235, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .dark .shiny-blue {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 0 14px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(186, 230, 253, 0.3);
+    }
+    .dark .shiny-blue:focus {
+      border-color: #7dd3fc !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 0 22px rgba(56, 189, 248, 0.65);
+    }
+    .shiny-blue:disabled {
+      opacity: 0.88;
+      cursor: not-allowed;
+    }
+
+    /* Correct & Incorrect Feedback States */
+    .state-correct {
+      border: 2px solid #16a34a !important;
+      box-shadow: 0 0 10px rgba(22, 163, 74, 0.35) !important;
+      background-color: rgba(22, 163, 74, 0.08) !important;
+    }
+    .state-incorrect {
+      border: 2px solid #dc2626 !important;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.35) !important;
+      background-color: rgba(220, 38, 38, 0.08) !important;
+    }
+
+    /* Select Wrap Helper for Activity 3 */
+    .wrap-select {
+      white-space: normal;
+      min-height: 3.1rem;
+      line-height: 1.4;
+      padding: 0.6rem 0.75rem;
+    }
+
+    /* Media fallback styling */
+    .media-frame {
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+      margin: 0 auto 1.25rem;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(37, 99, 235, 0.04));
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .dark .media-frame {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.6));
+    }
+    .media-frame img,
+    .puzzle-target-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      max-height: none;
+      border-radius: 12px;
+    }
+    .puzzle-target-wrap {
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+      margin: 0 auto 1.25rem;
+      overflow: hidden;
+    }
+    .main-container {
+      width: 100%;
+      max-width: min(96vw, 1200px);
+    }
+
+    /* Puzzle Styles (Activity 6) */
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .puzzle-tile {
+      aspect-ratio: 1 / 1;
+      background-size: 800% 400%;
+      cursor: grab;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .puzzle-tile:active {
+      cursor: grabbing;
+    }
+    .puzzle-tile.selected {
+      outline: 3px solid #f59e0b;
+      transform: scale(0.95);
+      z-index: 10;
+    }
+    .puzzle-tile.correct-slot {
+      border-color: #22c55e;
+    }
+
+    /* Syntax Word Tiles (Activity 8) */
+    .word-tile {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .word-tile:hover:not(.locked) {
+      transform: translateY(-2px);
+    }
+
+    /* Stepper Scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Section Transition */
+    .section-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .section-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bar chart grow animation */
+    .bar-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Print Styles - Start cleanly at top of page with Results only */
+    @media print {
+      @page { margin: 12mm; }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print, header, nav, #stepper-bar, .nav-buttons {
+        display: none !important;
+      }
+      .section-view {
+        display: none !important;
+      }
+      #section-results {
+        display: block !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-sky-200 dark:border-slate-700 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-900 dark:text-white truncate">Mr. Rocha’s English Class: Past Perfect</h1>
+            <p class="text-xs text-sky-700 dark:text-sky-300 font-medium truncate">Theme: The Old Man and the Sea • Interactive Worksheet</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openResults()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition active:scale-95">
+            Submit / Results
+          </button>
+          <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark and light mode" class="p-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-amber-300 transition shadow-sm">
+            <span id="theme-icon-light" class="hidden dark:inline-flex items-center gap-1 text-xs font-semibold">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+              Light
+            </span>
+            <span id="theme-icon-dark" class="inline-flex dark:hidden items-center gap-1 text-xs font-semibold">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+              Dark
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-sky-700 dark:text-sky-300 whitespace-nowrap">0% Complete</span>
+      </div>
+
+      <!-- Compact Section Stepper -->
+      <div id="stepper-bar" class="mt-2 flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 main-container mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== INTRODUCTION SECTION ==================== -->
+    <section id="section-0" class="section-view active">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Welcome • Student Information</span>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">11 Interactive Activities</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
+          Mr. Rocha’s English Class: <span class="text-sky-600 dark:text-sky-400">Past Perfect</span>
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-6 text-sm sm:text-base">
+          Explore Ernest Hemingway’s timeless novella <em>The Old Man and the Sea</em> while mastering the Past Perfect tense, academic reading, listening, syntax, and SAT vocabulary. Complete each section and click <strong>Check Answers</strong> to lock in your work, or click <strong>Submit / Results</strong> anytime to view your colorful progress dashboard.
+        </p>
+
+        <!-- Name & Date Inputs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div>
+            <label for="student-name" class="block text-sm font-bold text-slate-800 dark:text-slate-100 mb-1.5">Student Full Name</label>
+            <input id="student-name" type="text" placeholder="Type your full name here..." class="w-full rounded-xl px-4 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 shiny-blue text-base" oninput="updateStudentMeta()" />
+          </div>
+          <div>
+            <label for="student-date" class="block text-sm font-bold text-slate-800 dark:text-slate-100 mb-1.5">Select Date (Dropdown Calendar)</label>
+            <input id="student-date" type="date" class="w-full rounded-xl px-4 py-3 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shiny-blue text-base" onchange="updateStudentMeta()" />
+          </div>
+        </div>
+
+        <!-- IMAGE 1 (ONLY shown in Introduction) -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700">
+          <img id="img1" src="Image1.jpg" alt="The Old Man and the Sea - Introduction"
+               class="w-full h-auto block object-contain rounded-xl"
+               onerror="handleImageFallback(this, 'Image1.png', 'Image1 (Introduction Cover)')" />
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <span class="text-xs text-slate-500 dark:text-slate-400">Ready to begin? Click Next to start Activity 1.</span>
+          <button onclick="goToSection(1)" class="px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md transition active:scale-95">
+            Next: Activity 1 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 1: VIDEO SUMMARY ==================== -->
+    <section id="section-1" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 1 of 11 • Video Summary</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-2">Watch &amp; Summarize the Video</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-4">Watch the video. Tell Mr. Rocha about the video. <strong>Write 5 sentences.</strong></p>
+
+        <!-- Video1 -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700 p-2 mb-5">
+          <video controls class="w-full h-auto max-h-[500px] rounded-xl bg-slate-900" src="Video1.mp4">
+            Your browser does not support the video tag. Place <code>Video1.mp4</code> in the same folder as this HTML file.
+          </video>
+        </div>
+
+        <!-- C1 Sample Sentence -->
+        <div class="rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 p-4 mb-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-1">C1 Sample Sentence</p>
+          <p class="text-sm sm:text-base italic text-slate-800 dark:text-slate-100">
+            “Having endured eighty-four consecutive days without a single catch, Santiago nonetheless embarked upon the Gulf Stream with unwavering resolve.”
+          </p>
+        </div>
+
+        <label for="act1-text" class="block text-sm font-bold mb-2">Your Summary (5 sentences):</label>
+        <textarea id="act1-text" rows="6" placeholder="Write 5 complete sentences telling Mr. Rocha about the video..." class="w-full rounded-xl p-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shiny-blue text-base mb-4"></textarea>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act1-check" onclick="checkActivity1()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act1-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(0)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(2)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 2 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 2: SUMMARIZING ==================== -->
+    <section id="section-2" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 2 of 11 • Summarizing</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-2">Read &amp; Summarize the Story</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-4">Read the story. Tell Mr. Rocha what it is about. <strong>Write three sentences about the image.</strong></p>
+
+        <!-- Image2 -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700">
+          <img src="Image2.jpg" alt="Activity 2 Story Image" class="w-full h-auto block object-contain rounded-xl"
+               onerror="handleImageFallback(this, 'Image2.png', 'Image2 (Summarizing Story)')" />
+        </div>
+
+        <!-- C1 Sample Sentence -->
+        <div class="rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 p-4 mb-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-1">C1 Sample Sentence</p>
+          <p class="text-sm sm:text-base italic text-slate-800 dark:text-slate-100">
+            “Despite the relentless isolation of the open sea, the fisherman’s composure reflects a profound reverence for the formidable creature he had pursued.”
+          </p>
+        </div>
+
+        <label for="act2-text" class="block text-sm font-bold mb-2">Your Summary (3 sentences):</label>
+        <textarea id="act2-text" rows="5" placeholder="Write 3 complete sentences about the image..." class="w-full rounded-xl p-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shiny-blue text-base mb-4"></textarea>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act2-check" onclick="checkActivity2()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act2-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(1)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(3)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 3 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 3: LANGUAGE IN USE ==================== -->
+    <section id="section-3" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 3 of 11 • Language in Use (CEFR B2)</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-2">Dialogue: Talking About the Past Perfect</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-4">Two high school boys are discussing the Past Perfect tense they learned in Mr. Rocha’s class. Read <strong>Person A</strong> and choose the only matching response for <strong>Person B</strong>. Already used answers are marked in the other dropdowns.</p>
+
+        <!-- Image10 -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700">
+          <img src="Image10.jpg" alt="Activity 3 Conversation" class="w-full h-auto block object-contain rounded-xl"
+               onerror="handleImageFallback(this, 'Image10.png', 'Image10 (Language in Use)')" />
+        </div>
+
+        <div id="act3-container" class="space-y-4 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act3-check" onclick="checkActivity3()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act3-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(2)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(4)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 4 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 4: GRAMMAR (PAST PERFECT) ==================== -->
+    <section id="section-4" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 4 of 11 • Grammar</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-3">Past Perfect Tense: Explanation &amp; Practice</h2>
+
+        <!-- Grammar Guide Box -->
+        <div class="rounded-2xl bg-sky-50 dark:bg-slate-800/80 border border-sky-200 dark:border-sky-800 p-5 mb-6 space-y-3 text-sm sm:text-base">
+          <h3 class="text-lg font-extrabold text-sky-800 dark:text-sky-300">How to Form &amp; Use the Past Perfect</h3>
+          <p><strong>Formula:</strong> <code class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 font-bold text-blue-600 dark:text-sky-300">Subject + had + Past Participle (V3)</code> (Negative: <em>had not / hadn't + V3</em>; Question: <em>Had + subject + V3?</em>)</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-200">
+            <li><strong>Earlier Past Action:</strong> Shows an action completed <em>before</em> another past action. <br/><em>Example:</em> Santiago <strong>had fished</strong> for 84 days before he caught the marlin.</li>
+            <li><strong>Reported Speech:</strong> Shifts past simple/present perfect back in time. <br/><em>Example:</em> Manolin said he <strong>had prepared</strong> fresh bait for the morning.</li>
+            <li><strong>Third Conditional (Unreal Past):</strong> Describes imaginary past situations. <br/><em>Example:</em> If the sharks <strong>hadn't attacked</strong>, Santiago would have kept the meat.</li>
+            <li><strong>Common Time Expressions:</strong> <em>before, after, by the time, already, when, until, never, just.</em></li>
+          </ul>
+        </div>
+
+        <p class="text-slate-600 dark:text-slate-300 mb-4 font-medium">Complete all 20 sentences using the <strong>Past Perfect</strong> form of the verb in parentheses (e.g., <code>had sailed</code>).</p>
+
+        <div id="act4-container" class="space-y-3 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act4-check" onclick="checkActivity4()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act4-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(3)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(5)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 5 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 5: LISTENING ==================== -->
+    <section id="section-5" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 5 of 11 • Listening</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-2">Listen and Write</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-4">Listen carefully to each audio clip (<code>Audio1.mp3</code>–<code>Audio8.mp3</code>) and write the exact sentence you hear.</p>
+
+        <!-- Image6 -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700">
+          <img src="Image6.jpg" alt="Activity 5 Listening" class="w-full h-auto block object-contain rounded-xl"
+               onerror="handleImageFallback(this, 'Image6.png', 'Image6 (Listening Activity)')" />
+        </div>
+
+        <div id="act5-container" class="space-y-5 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act5-check" onclick="checkActivity5()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act5-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(4)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(6)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 6 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 6: BRAIN-BREAK PUZZLE ==================== -->
+    <section id="section-6" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">Activity 6 of 11 • Brain-Break</span>
+            <h2 class="text-2xl font-extrabold mt-2">32-Piece Drag &amp; Drop Puzzle</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-lg text-sky-600 dark:text-sky-300 border border-slate-300 dark:border-slate-700">
+              ⏱ <span id="puzzle-timer">00:00</span>
+            </div>
+            <button onclick="resetPuzzle()" class="px-4 py-2 rounded-xl font-bold bg-amber-500 hover:bg-amber-600 text-white shadow transition text-sm">
+              Do Again
+            </button>
+          </div>
+        </div>
+        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">Reassemble <code>Image5.jpg</code> into 32 unnumbered squares. Drag and drop on desktop, or tap two pieces to swap on phones and tablets!</p>
+
+        <div class="grid grid-cols-1 gap-5 items-start mb-6">
+          <div class="w-full">
+            <div class="w-full rounded-xl p-2 bg-slate-200 dark:bg-slate-800 border-2 border-sky-400">
+              <div id="puzzle-board" class="puzzle-grid w-full">
+                <!-- 32 pieces populated by JS -->
+              </div>
+            </div>
+          </div>
+          <div class="puzzle-target-wrap bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-3 pt-3 pb-2">Target Image</p>
+            <img id="puzzle-preview" src="Image5.jpg" alt="Target Puzzle Image" class="w-full h-auto block object-contain rounded-xl"
+                 onerror="handleImageFallback(this, 'Image5.png', 'Image5 (Puzzle Target)')" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act6-check" onclick="checkActivity6()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Puzzle
+          </button>
+          <span id="act6-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(5)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(7)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 7 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 7: READING COMPREHENSION ==================== -->
+    <section id="section-7" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 7 of 11 • Reading Comprehension</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-2">Listen and Read: Book Review</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-4">Listen and read. Select the correct answer for each question below.</p>
+
+        <!-- Audio9 -->
+        <div class="mb-4 p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700">
+          <p class="text-xs font-bold text-sky-700 dark:text-sky-300 mb-1.5">Audio Narration (Audio9.mp3)</p>
+          <audio controls class="w-full" src="Audio9.mp3">Your browser does not support the audio element.</audio>
+        </div>
+
+        <!-- Image9 -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700">
+          <img src="Image9.jpg" alt="Activity 7 Book Review" class="w-full h-auto block object-contain rounded-xl"
+               onerror="handleImageFallback(this, 'Image9.png', 'Image9 (Reading Comprehension)')" />
+        </div>
+
+        <!-- Book Review Article -->
+        <article class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5 sm:p-7 mb-6 space-y-4 text-sm sm:text-base leading-relaxed">
+          <div class="border-b border-slate-300 dark:border-slate-600 pb-3">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Book Review: The Old Man and the Sea</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+              <strong>Author:</strong> Ernest Hemingway &nbsp;|&nbsp;
+              <strong>Genre:</strong> Literary Fiction / Adventure &nbsp;|&nbsp;
+              <strong>Level:</strong> High School (Grades 10–12)
+            </p>
+            <p class="text-xs text-sky-700 dark:text-sky-300 mt-1 font-medium">Literary Concepts: Theme, Symbolism, Characterization, Conflict, Setting, Imagery, and Irony</p>
+          </div>
+          <h4 class="text-lg font-bold text-sky-800 dark:text-sky-300">A Story of Courage, Determination, and Human Dignity</h4>
+          <p>Ernest Hemingway's <em>The Old Man and the Sea</em> is a powerful novel about courage, determination, and the struggle between humans and nature. Published in 1952, the story follows Santiago, an elderly Cuban fisherman who has experienced eighty-four days without catching a fish. Although many people believe his luck has disappeared, Santiago refuses to surrender. His determination makes him an unforgettable literary character.</p>
+          <p>The story begins in a small Cuban fishing village. Santiago had once been a successful fisherman, but his recent failures had damaged his reputation. Manolin, a young boy who admires him, had continued supporting him despite his parents' decision to stop him from fishing with Santiago. Their relationship introduces important themes of friendship, loyalty, and respect.</p>
+          <p>Determined to prove himself, Santiago sails far into the Gulf Stream. Eventually, he hooks an enormous marlin that pulls his small boat across the ocean. The struggle lasts several days, testing his physical strength and mental endurance. By the time Santiago finally kills the marlin, he has suffered exhaustion, injuries, and hunger.</p>
+          <p>Hemingway uses several important literary devices throughout the novel. One is symbolism. The marlin represents greatness, dignity, and the challenges people face when pursuing meaningful goals. The sharks symbolize destructive forces that threaten human achievements. Santiago's damaged hands represent the suffering that often accompanies determination.</p>
+          <p>Another important concept is conflict. Santiago experiences external conflict against the marlin, sharks, and harsh ocean conditions. However, his internal conflict is equally significant. He must overcome loneliness, fear, and doubts about his physical abilities.</p>
+          <p>Hemingway's imagery allows readers to imagine the endless ocean, the powerful fish, and Santiago's painful struggle. His simple writing style creates emotional depth without unnecessary descriptions.</p>
+          <p>The novel also contains situational irony. Santiago finally catches an extraordinary fish, but sharks destroy it before he reaches home. Although he has achieved something remarkable, he returns without a valuable catch.</p>
+          <p>The central theme suggests that true success is measured by courage and perseverance rather than material rewards. Santiago had lost the marlin's flesh, but he had preserved his dignity.</p>
+          <p>In my opinion, this novel is especially meaningful for teenagers because it challenges traditional definitions of success. Hemingway encourages readers to consider whether personal growth matters more than public recognition. Ultimately, Santiago's journey demonstrates that human greatness can survive even when victory seems impossible.</p>
+        </article>
+
+        <!-- Reading Questions -->
+        <h3 class="text-lg font-extrabold mb-3">Reading Comprehension Questions</h3>
+        <div id="act7-container" class="space-y-5 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act7-check" onclick="checkActivity7()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act7-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(6)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(8)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 8 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 8: SYNTAX ==================== -->
+    <section id="section-8" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 8 of 11 • Syntax (C1 Level)</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-2">Build the C1 Sentences</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-5">Tap or click the shuffled word tiles to place them in the answer box in the correct order. Click <strong>🔊 Listen</strong> to hear the complete sentence read aloud.</p>
+
+        <div id="act8-container" class="space-y-5 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act8-check" onclick="checkActivity8()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act8-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(7)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(9)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 9 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 9: GENRE ==================== -->
+    <section id="section-9" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 9 of 11 • Genre</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-3">Exploring Literary Genres</h2>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-5 mb-6 space-y-3 text-sm sm:text-base leading-relaxed">
+          <p>Literature encompasses a wide range of genres. Some are meant to be read; others are meant to be performed by actors on a stage. Media such as feature films are not technically literature, but they are similarly important to learn about today. Regardless of the genre, good literature allows readers to grapple with timeless questions and connect to other times and cultures.</p>
+          <p>You will explore questions and ideas in many genres. An ancient story, a news article, and a poem—despite their differences in form—can all help you explore a key idea, such as love or heroism. Before delving into the ideas in literature, familiarize yourself with the genres.</p>
+        </div>
+
+        <!-- Image7 -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700">
+          <img src="Image7.jpg" alt="Activity 9 Genres" class="w-full h-auto block object-contain rounded-xl"
+               onerror="handleImageFallback(this, 'Image7.png', 'Image7 (Literary Genres)')" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act9-check" onclick="checkActivity9()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Mark as Reviewed / Check
+          </button>
+          <span id="act9-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(8)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(10)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 10 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 10: LITERATURE CONFLICT AT CLIMAX ==================== -->
+    <section id="section-10" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 10 of 11 • Literature Conflict at Climax</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-3">Fiction &amp; Close Read</h2>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-5 mb-5 space-y-3 text-sm sm:text-base leading-relaxed">
+          <h3 class="text-lg font-extrabold text-sky-800 dark:text-sky-300 uppercase tracking-wide">Fiction</h3>
+          <p>At the heart of fiction is narrative, the telling of a story. Although fiction can be inspired by real events and people, it is mainly the product of a writer’s imagination. A fiction writer shapes his or her narrative to capture and hold readers’ interest, often creating memorable settings and characters who face challenging conflicts. Fictional stories can take any of a wide variety of forms, including science fiction, mystery, romance, and historical fiction. Regardless of the form, a work of fiction usually is one of three types.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>A short story</strong> often focuses on a single event or incident and usually can be read in one sitting.</li>
+            <li><strong>A novel</strong> is an extended work of fiction. Because it is much longer than a short story, a novel gives a writer space to develop a wider range of characters and a more complex plot.</li>
+            <li><strong>A novella</strong> is longer than a short story but shorter than a novel. Most novellas focus on a limited number of characters and a short time span.</li>
+          </ul>
+          <div class="pt-2 border-t border-slate-300 dark:border-slate-600">
+            <h4 class="font-bold text-slate-900 dark:text-white mb-1">Read the Model</h4>
+            <p>This excerpt is taken from a novella about an old Cuban fisherman named Santiago. After more than three months at sea, Santiago finally hooks a giant marlin. Can the old man muster enough strength to reel in the fish as it circles his boat? As you read, notice the elements of fiction that the author uses to hook readers and to explore the key idea of strength.</p>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-extrabold mb-3">Close Read</h3>
+        <div class="space-y-4 mb-6">
+          <div>
+            <label for="act10-q1" class="block text-sm font-bold mb-1.5">1. Using terms from the Academic Vocabulary list, describe what is happening in this work of fiction.</label>
+            <textarea id="act10-q1" rows="4" placeholder="Write your response here..." class="w-full rounded-xl p-3.5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shiny-blue text-base"></textarea>
+          </div>
+          <div>
+            <label for="act10-q2" class="block text-sm font-bold mb-1.5">2. Key Idea: Strength — The old man’s strength comes from his relentless will to catch the fish. In your opinion, what gives someone strength?</label>
+            <textarea id="act10-q2" rows="4" placeholder="Share your opinion here..." class="w-full rounded-xl p-3.5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shiny-blue text-base"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act10-check" onclick="checkActivity10()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act10-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(9)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="goToSection(11)" class="px-5 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow transition">Next: Activity 11 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVITY 11: SAT VOCABULARY ==================== -->
+    <section id="section-11" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">Activity 11 of 11 • SAT Vocabulary Practice</span>
+        <h2 class="text-2xl font-extrabold mt-2 mb-2">SAT Vocabulary Cloze Exercise</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-4">Click the speaker button on any word to hear its pronunciation, then select the best word from the 5 shuffled options in each sentence.</p>
+
+        <!-- Image3 -->
+        <div class="media-frame border border-sky-200 dark:border-slate-700">
+          <img src="Image3.jpg" alt="Activity 11 SAT Vocabulary" class="w-full h-auto block object-contain rounded-xl"
+               onerror="handleImageFallback(this, 'Image3.png', 'Image3 (SAT Vocabulary)')" />
+        </div>
+
+        <!-- Pronunciation Word Bank -->
+        <div class="rounded-2xl bg-sky-50 dark:bg-slate-800/70 border border-sky-200 dark:border-slate-700 p-4 mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-2">Word Bank (Click 🔊 to Listen)</p>
+          <div id="sat-word-bank" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="act11-container" class="space-y-4 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button id="act11-check" onclick="checkActivity11()" class="px-5 py-2.5 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+            Check Answers
+          </button>
+          <span id="act11-feedback" class="text-sm font-semibold"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(10)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Previous</button>
+          <button onclick="openResults()" class="px-6 py-3 rounded-xl font-bold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md transition">
+            Submit Worksheet &amp; View Results →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS DASHBOARD ==================== -->
+    <section id="section-results" class="section-view">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 p-5 sm:p-8 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200">Final Results Report</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1.5">Mr. Rocha’s English Class: Past Perfect</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Student: <strong id="res-name">—</strong> &nbsp;•&nbsp; Date: <strong id="res-date">—</strong>
+            </p>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl font-bold bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition text-sm">
+              🖨 Print Results
+            </button>
+          </div>
+        </div>
+
+        <!-- Overall Score + SVG Donut Chart -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 items-center">
+          <div class="flex flex-col items-center justify-center bg-gradient-to-br from-sky-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/80 rounded-2xl p-6 border border-sky-200 dark:border-slate-700">
+            <svg viewBox="0 0 120 120" class="w-36 h-36 -rotate-90">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-width="14"/>
+              <circle id="res-donut" cx="60" cy="60" r="50" fill="none" stroke="url(#donutGrad)" stroke-width="14" stroke-linecap="round"
+                      stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 0.9s ease;" />
+              <defs>
+                <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0ea5e9"/>
+                  <stop offset="50%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="text-center -mt-24 mb-10">
+              <div id="res-pct" class="text-3xl font-extrabold text-slate-900 dark:text-white">0%</div>
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Overall Score</div>
+            </div>
+            <p id="res-fraction" class="text-sm font-bold text-sky-700 dark:text-sky-300 mt-2">0 / 0 points</p>
+          </div>
+
+          <div class="md:col-span-2 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 flex flex-col justify-center">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">Performance Summary &amp; Feedback</h3>
+            <p id="res-message" class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed mb-4"></p>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div id="res-completed" class="text-xl font-extrabold text-blue-600 dark:text-sky-400">0/11</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Activities Checked</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div id="res-strongest" class="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400 truncate">—</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Strongest Area</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <div id="res-grade" class="text-xl font-extrabold text-purple-600 dark:text-purple-400">—</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Letter Grade</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colorful Bar Chart Breakdown -->
+        <h3 class="text-lg font-extrabold mb-3">Activity-by-Activity Breakdown</h3>
+        <div id="res-bars" class="space-y-3 mb-8">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 8 Specific Recommendations -->
+        <h3 class="text-lg font-extrabold mb-3">8 Specific Recommendations for You</h3>
+        <div id="res-recs" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 nav-buttons">
+          <button onclick="goToSection(11)" class="px-5 py-2.5 rounded-xl font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">← Back to Activity 11</button>
+          <button onclick="goToSection(0)" class="px-5 py-2.5 rounded-xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow transition">Back to Introduction</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== GLOBAL STATE ====================
+    const TOTAL_SECTIONS = 13; // 0: Intro, 1-11: Activities, 12: Results
+    const sectionLabels = ['Intro', 'Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Act 6', 'Act 7', 'Act 8', 'Act 9', 'Act 10', 'Act 11', 'Results'];
+
+    const activityState = {
+      1: { name: 'Video Summary', checked: false, score: 0, max: 5 },
+      2: { name: 'Summarizing', checked: false, score: 0, max: 3 },
+      3: { name: 'Language in Use', checked: false, score: 0, max: 9 },
+      4: { name: 'Grammar (Past Perfect)', checked: false, score: 0, max: 20 },
+      5: { name: 'Listening', checked: false, score: 0, max: 8 },
+      6: { name: 'Brain-Break Puzzle', checked: false, score: 0, max: 1 },
+      7: { name: 'Reading Comprehension', checked: false, score: 0, max: 6 },
+      8: { name: 'Syntax (C1)', checked: false, score: 0, max: 10 },
+      9: { name: 'Genre', checked: false, score: 0, max: 1 },
+      10: { name: 'Literature Conflict', checked: false, score: 0, max: 2 },
+      11: { name: 'SAT Vocabulary', checked: false, score: 0, max: 20 }
+    };
+
+    let currentSection = 0;
+
+    // ==================== HELPERS ====================
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('mrRochaTheme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    function handleImageFallback(img, fallbackSrc, label) {
+      if (!img.dataset.triedFallback) {
+        img.dataset.triedFallback = '1';
+        img.src = fallbackSrc;
+      } else {
+        const wrapper = img.parentElement;
+        img.style.display = 'none';
+        if (!wrapper.querySelector('.img-placeholder')) {
+          const ph = document.createElement('div');
+          ph.className = 'img-placeholder p-8 text-center rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-sky-400 text-slate-600 dark:text-slate-300';
+          ph.innerHTML = `<div class="text-3xl mb-2">🌊</div><p class="font-bold">${label}</p><p class="text-xs mt-1">Place <code>${label.split(' ')[0]}.jpg</code> or <code>.png</code> in the same folder as this HTML file.</p>`;
+          wrapper.appendChild(ph);
+        }
+      }
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().replace(/[.,!?;:"'()\-]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildStepper() {
+      const bar = document.getElementById('stepper-bar');
+      bar.innerHTML = '';
+      sectionLabels.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `step-${idx}`;
+        btn.onclick = () => idx === 12 ? openResults() : goToSection(idx);
+        const isDone = idx >= 1 && idx <= 11 && activityState[idx].checked;
+        const isActive = idx === currentSection;
+        btn.className = `px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition border ${
+          isActive
+            ? 'bg-sky-600 text-white border-sky-600 shadow'
+            : isDone
+            ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }`;
+        btn.textContent = isDone ? `✓ ${label}` : label;
+        bar.appendChild(btn);
+      });
+    }
+
+    function updateProgress() {
+      const completed = Object.values(activityState).filter(a => a.checked).length;
+      const pct = Math.round((completed / 11) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `${pct}% Complete (${completed}/11)`;
+      buildStepper();
+    }
+
+    function updateStudentMeta() {
+      localStorage.setItem('mrRochaName', document.getElementById('student-name').value);
+      localStorage.setItem('mrRochaDate', document.getElementById('student-date').value);
+    }
+
+    function goToSection(idx) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      const target = idx === 12 ? document.getElementById('section-results') : document.getElementById(`section-${idx}`);
+      if (target) target.classList.add('active');
+      currentSection = idx;
+      buildStepper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function countSentences(text) {
+      return (text || '').split(/[.!?]+/).map(s => s.trim()).filter(s => s.length >= 4).length;
+    }
+
+    // ==================== ACTIVITY 1 ====================
+    function checkActivity1() {
+      if (activityState[1].checked) return;
+      const ta = document.getElementById('act1-text');
+      const count = countSentences(ta.value);
+      const score = Math.min(5, count);
+      activityState[1].score = score;
+      activityState[1].checked = true;
+      ta.disabled = true;
+      ta.classList.add(score >= 5 ? 'state-correct' : 'state-incorrect');
+      document.getElementById('act1-check').disabled = true;
+      document.getElementById('act1-feedback').textContent = score >= 5
+        ? `✓ Great job! ${count} sentences detected (5/5).`
+        : `Recorded: ${count} sentence(s) detected (${score}/5). Try writing 5 full sentences next time.`;
+      document.getElementById('act1-feedback').className = `text-sm font-semibold ${score >= 5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`;
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 2 ====================
+    function checkActivity2() {
+      if (activityState[2].checked) return;
+      const ta = document.getElementById('act2-text');
+      const count = countSentences(ta.value);
+      const score = Math.min(3, count);
+      activityState[2].score = score;
+      activityState[2].checked = true;
+      ta.disabled = true;
+      ta.classList.add(score >= 3 ? 'state-correct' : 'state-incorrect');
+      document.getElementById('act2-check').disabled = true;
+      document.getElementById('act2-feedback').textContent = score >= 3
+        ? `✓ Well done! ${count} sentences detected (3/3).`
+        : `Recorded: ${count} sentence(s) detected (${score}/3). Aim for 3 complete sentences.`;
+      document.getElementById('act2-feedback').className = `text-sm font-semibold ${score >= 3 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`;
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 3: LANGUAGE IN USE (18 lines, B2) ====================
+    const dialogueData = [
+      { a: "Hey, Leo! Did you finish reviewing Mr. Rocha’s notes on the Past Perfect tense?", b: "Almost! I spent an hour last night looking over the examples from The Old Man and the Sea." },
+      { a: "Nice. Why do we even need the Past Perfect instead of just using the Past Simple?", b: "Mr. Rocha explained that it clarifies which of two past actions happened first." },
+      { a: "Oh, right! So when I say Santiago caught the marlin after he had fished for eighty-four days, the fishing happened earlier?", b: "Exactly. 'Had fished' came before 'caught,' so the timeline is completely clear." },
+      { a: "Got it. What’s the exact grammatical structure we have to remember for the quiz?", b: "It’s simply 'had' plus the past participle of the main verb, regardless of the subject." },
+      { a: "Does the auxiliary verb 'had' ever change for he, she, or they?", b: "No, never! It stays 'had' for every single subject pronoun." },
+      { a: "That actually makes it easier than the Present Perfect. What time words usually signal this tense?", b: "Watch out for words like 'before,' 'after,' 'by the time,' 'already,' and 'when.'" },
+      { a: "Can we use it in the negative form too, like about Manolin’s parents?", b: "Sure! You could say Santiago hadn’t caught anything in months before his big trip." },
+      { a: "How would you make a question with the Past Perfect about the sharks attacking?", b: "Just invert the subject and 'had'—for instance, 'Had the sharks eaten the marlin before dawn?'" },
+      { a: "Awesome, thanks for helping me practice! Do you feel ready for tomorrow’s test?", b: "Definitely. By the time class starts tomorrow, we’ll have mastered the entire tense!" }
+    ];
+    let act3ShuffledB = [];
+
+    function renderActivity3() {
+      act3ShuffledB = shuffleArray(dialogueData.map((d, idx) => ({ idx, text: d.b })));
+      const container = document.getElementById('act3-container');
+      container.innerHTML = '';
+      dialogueData.forEach((line, i) => {
+        const block = document.createElement('div');
+        block.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5';
+        block.innerHTML = `
+          <p class="text-sm sm:text-base"><span class="inline-block px-2 py-0.5 rounded bg-sky-600 text-white text-xs font-bold mr-2">Person A (Line ${i * 2 + 1})</span>${line.a}</p>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-bold text-indigo-700 dark:text-indigo-300">Person B (Line ${i * 2 + 2}) — Choose response:</label>
+            <select id="act3-sel-${i}" onchange="refreshAct3Dropdowns()" class="w-full rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm sm:text-base shiny-blue wrap-select">
+              <option value="">-- Select Person B's response --</option>
+              ${act3ShuffledB.map(opt => `<option value="${opt.idx}">${opt.text}</option>`).join('')}
+            </select>
+            <span id="act3-err-${i}" class="text-xs font-semibold hidden"></span>
+          </div>
+        `;
+        container.appendChild(block);
+      });
+    }
+
+    function refreshAct3Dropdowns() {
+      const selectedValues = [];
+      for (let i = 0; i < dialogueData.length; i++) {
+        const val = document.getElementById(`act3-sel-${i}`).value;
+        if (val !== '') selectedValues.push({ row: i, val });
+      }
+      for (let i = 0; i < dialogueData.length; i++) {
+        const sel = document.getElementById(`act3-sel-${i}`);
+        Array.from(sel.options).forEach(opt => {
+          if (opt.value === '') return;
+          const base = act3ShuffledB.find(b => String(b.idx) === opt.value).text;
+          const usedElsewhere = selectedValues.some(s => s.val === opt.value && s.row !== i);
+          if (usedElsewhere) {
+            opt.textContent = `✕ [Already Used] ${base}`;
+            opt.style.textDecoration = 'line-through';
+            opt.style.opacity = '0.5';
+          } else {
+            opt.textContent = base;
+            opt.style.textDecoration = 'none';
+            opt.style.opacity = '1';
+          }
+        });
+      }
+    }
+
+    function checkActivity3() {
+      if (activityState[3].checked) return;
+      let score = 0;
+      dialogueData.forEach((line, i) => {
+        const sel = document.getElementById(`act3-sel-${i}`);
+        const err = document.getElementById(`act3-err-${i}`);
+        const isCorrect = Number(sel.value) === i;
+        if (isCorrect) {
+          score++;
+          sel.classList.add('state-correct');
+          err.textContent = '✓ Correct match!';
+          err.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+        } else {
+          sel.classList.add('state-incorrect');
+          err.textContent = `✗ Correct answer: "${line.b}"`;
+          err.className = 'text-xs font-semibold text-red-600 dark:text-red-400';
+        }
+        sel.disabled = true;
+      });
+      activityState[3].score = score;
+      activityState[3].checked = true;
+      document.getElementById('act3-check').disabled = true;
+      document.getElementById('act3-feedback').textContent = `Score: ${score}/9`;
+      document.getElementById('act3-feedback').className = 'text-sm font-bold text-sky-700 dark:text-sky-300';
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 4: GRAMMAR (20 Sentences) ====================
+    const grammarItems = [
+      { pre: 'Santiago', post: 'for 84 days before he caught the giant marlin. (fish)', ans: 'had fished' },
+      { pre: 'Manolin', post: 'Santiago every day before his parents stopped him. (help)', ans: 'had helped' },
+      { pre: 'By the time the sun rose, the old man', post: 'far into the Gulf Stream. (sail)', ans: 'had sailed' },
+      { pre: 'He', post: 'his fishing lines carefully before the fish struck. (prepare)', ans: 'had prepared' },
+      { pre: 'Before Santiago killed the marlin, it', post: 'his boat for three days. (pull)', ans: 'had pulled' },
+      { pre: 'Santiago', post: 'his hands badly before he finally defeated the fish. (injure)', ans: 'had injured' },
+      { pre: 'The fishermen', post: 'his luck was gone long before his great voyage. (believe)', ans: 'had believed' },
+      { pre: 'He', post: 'the night before dreaming about the lions on the beach. (spend)', ans: 'had spent' },
+      { pre: 'By midnight, the stars', post: 'brightly above his small skiff. (appear)', ans: 'had appeared' },
+      { pre: 'Santiago', post: 'the marlin’s strength even before he saw its body. (feel)', ans: 'had felt' },
+      { pre: 'When the first shark arrived, the marlin', post: 'blood into the water. (lose)', ans: 'had lost' },
+      { pre: 'He', post: 'his harpoon tightly before the Mako shark attacked. (grip)', ans: 'had gripped' },
+      { pre: 'The sharks', post: 'most of the marlin before Santiago reached the village. (eat)', ans: 'had eaten' },
+      { pre: 'By the time he returned to shore, his strength', post: 'almost completely. (fade)', ans: 'had faded' },
+      { pre: 'Santiago', post: 'his valuable catch when he tied the skeleton to the dock. (lose)', ans: 'had lost' },
+      { pre: 'He', post: 'the mast up the hill before collapsing on his bed. (carry)', ans: 'had carried' },
+      { pre: 'Santiago', post: 'fast asleep before Manolin came to visit him. (fall)', ans: 'had fallen' },
+      { pre: 'Manolin cried because he saw how much the old man', post: 'at sea. (suffer)', ans: 'had suffered' },
+      { pre: 'The tourists', post: 'never', post2: 'a skeleton as huge as that marlin. (see)', ans: 'had seen', split: true },
+      { pre: 'Although the sharks took the flesh, Santiago', post: 'his dignity. (preserve)', ans: 'had preserved' }
+    ];
+
+    function renderActivity4() {
+      const container = document.getElementById('act4-container');
+      container.innerHTML = '';
+      grammarItems.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm sm:text-base';
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-bold text-sky-700 dark:text-sky-300 w-6">${i + 1}.</span>
+            <span>${item.pre}</span>
+            <input id="act4-in-${i}" type="text" placeholder="had + past participle" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shiny-blue w-48 sm:w-56 text-sm" />
+            <span>${item.post}${item.split ? ' ' + item.post2 : ''}</span>
+          </div>
+          <div id="act4-err-${i}" class="text-xs font-semibold mt-1 ml-8 hidden"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function checkActivity4() {
+      if (activityState[4].checked) return;
+      let score = 0;
+      grammarItems.forEach((item, i) => {
+        const inp = document.getElementById(`act4-in-${i}`);
+        const err = document.getElementById(`act4-err-${i}`);
+        const val = normalizeText(inp.value);
+        const ok = val === normalizeText(item.ans);
+        if (ok) {
+          score++;
+          inp.classList.add('state-correct');
+          err.textContent = '✓ Correct!';
+          err.className = 'text-xs font-semibold mt-1 ml-8 text-emerald-600 dark:text-emerald-400';
+        } else {
+          inp.classList.add('state-incorrect');
+          err.textContent = `✗ Correct answer: ${item.ans}`;
+          err.className = 'text-xs font-semibold mt-1 ml-8 text-red-600 dark:text-red-400';
+        }
+        inp.disabled = true;
+      });
+      activityState[4].score = score;
+      activityState[4].checked = true;
+      document.getElementById('act4-check').disabled = true;
+      document.getElementById('act4-feedback').textContent = `Score: ${score}/20`;
+      document.getElementById('act4-feedback').className = 'text-sm font-bold text-sky-700 dark:text-sky-300';
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 5: LISTENING ====================
+    const listeningKey = [
+      'Santiago had fished for 84 days before he caught the marlin.',
+      'David had helped Santiago before his parents stopped him.',
+      'Santiago had sailed far into the ocean when he hooked the marlin.',
+      'The marlin had pulled the boat for days before Santiago killed it.',
+      'Santiago had injured his hands before he defeated the marlin.',
+      'The sharks had eaten most of the marlin before Santiago reached the village.',
+      'Santiago had lost his valuable fish when he returned home.',
+      'Santiago had fallen asleep before Manolin visited him.'
+    ];
+
+    function renderActivity5() {
+      const container = document.getElementById('act5-container');
+      container.innerHTML = '';
+      listeningKey.forEach((sentence, i) => {
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5';
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-sky-700 dark:text-sky-300">Audio ${i + 1} (Audio${i + 1}.mp3)</span>
+            <audio controls class="h-9 max-w-full" src="Audio${i + 1}.mp3">Your browser does not support audio.</audio>
+          </div>
+          <textarea id="act5-in-${i}" rows="2" placeholder="${i + 1}. Write the exact sentence you hear..." class="w-full rounded-xl p-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-white shiny-blue text-sm sm:text-base"></textarea>
+          <div id="act5-err-${i}" class="text-xs font-semibold hidden"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function checkActivity5() {
+      if (activityState[5].checked) return;
+      let score = 0;
+      listeningKey.forEach((ans, i) => {
+        const ta = document.getElementById(`act5-in-${i}`);
+        const err = document.getElementById(`act5-err-${i}`);
+        const ok = normalizeText(ta.value) === normalizeText(ans);
+        if (ok) {
+          score++;
+          ta.classList.add('state-correct');
+          err.textContent = '✓ Exact match!';
+          err.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+        } else {
+          ta.classList.add('state-incorrect');
+          err.textContent = `✗ Answer Key: ${ans}`;
+          err.className = 'text-xs font-semibold text-red-600 dark:text-red-400';
+        }
+        ta.disabled = true;
+      });
+      activityState[5].score = score;
+      activityState[5].checked = true;
+      document.getElementById('act5-check').disabled = true;
+      document.getElementById('act5-feedback').textContent = `Score: ${score}/8`;
+      document.getElementById('act5-feedback').className = 'text-sm font-bold text-sky-700 dark:text-sky-300';
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 6: 32-PIECE PUZZLE ====================
+    let puzzleOrder = [];
+    let selectedTileIdx = null;
+    let puzzleSeconds = 0;
+    let puzzleInterval = null;
+    const PUZZLE_COLS = 8;
+    const PUZZLE_ROWS = 4;
+
+    function startPuzzleTimer() {
+      clearInterval(puzzleInterval);
+      puzzleSeconds = 0;
+      document.getElementById('puzzle-timer').textContent = '00:00';
+      puzzleInterval = setInterval(() => {
+        puzzleSeconds++;
+        const m = String(Math.floor(puzzleSeconds / 60)).padStart(2, '0');
+        const s = String(puzzleSeconds % 60).padStart(2, '0');
+        document.getElementById('puzzle-timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function renderPuzzle() {
+      const board = document.getElementById('puzzle-board');
+      board.innerHTML = '';
+      puzzleOrder.forEach((pieceIdx, slotIdx) => {
+        const col = pieceIdx % PUZZLE_COLS;
+        const row = Math.floor(pieceIdx / PUZZLE_COLS);
+        const tile = document.createElement('div');
+        tile.className = 'puzzle-tile';
+        if (selectedTileIdx === slotIdx) tile.classList.add('selected');
+        tile.style.backgroundImage = `url('Image5.jpg'), url('Image5.png'), linear-gradient(135deg, #0ea5e9, #1d4ed8)`;
+        tile.style.backgroundPosition = `${(col / (PUZZLE_COLS - 1)) * 100}% ${(row / (PUZZLE_ROWS - 1)) * 100}%`;
+        tile.draggable = true;
+        tile.dataset.slot = slotIdx;
+
+        tile.addEventListener('click', () => {
+          if (selectedTileIdx === null) {
+            selectedTileIdx = slotIdx;
+          } else if (selectedTileIdx === slotIdx) {
+            selectedTileIdx = null;
+          } else {
+            [puzzleOrder[selectedTileIdx], puzzleOrder[slotIdx]] = [puzzleOrder[slotIdx], puzzleOrder[selectedTileIdx]];
+            selectedTileIdx = null;
+          }
+          renderPuzzle();
+        });
+        tile.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(slotIdx)));
+        tile.addEventListener('dragover', e => e.preventDefault());
+        tile.addEventListener('drop', e => {
+          e.preventDefault();
+          const from = Number(e.dataTransfer.getData('text/plain'));
+          if (!Number.isNaN(from) && from !== slotIdx) {
+            [puzzleOrder[from], puzzleOrder[slotIdx]] = [puzzleOrder[slotIdx], puzzleOrder[from]];
+            selectedTileIdx = null;
+            renderPuzzle();
+          }
+        });
+        board.appendChild(tile);
+      });
+    }
+
+    function resetPuzzle() {
+      puzzleOrder = shuffleArray(Array.from({ length: 32 }, (_, i) => i));
+      selectedTileIdx = null;
+      renderPuzzle();
+      startPuzzleTimer();
+      if (!activityState[6].checked) {
+        document.getElementById('act6-feedback').textContent = '';
+      }
+    }
+
+    function checkActivity6() {
+      if (activityState[6].checked) return;
+      const correctCount = puzzleOrder.filter((piece, slot) => piece === slot).length;
+      const solved = correctCount === 32;
+      activityState[6].score = solved ? 1 : 0;
+      activityState[6].checked = true;
+      clearInterval(puzzleInterval);
+      document.getElementById('act6-check').disabled = true;
+      document.getElementById('act6-feedback').textContent = solved
+        ? `🎉 Puzzle solved in ${document.getElementById('puzzle-timer').textContent}! (1/1)`
+        : `Recorded: ${correctCount}/32 pieces in the exact slot.`;
+      document.getElementById('act6-feedback').className = `text-sm font-semibold ${solved ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`;
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 7: READING COMPREHENSION ====================
+    const readingQuestions = [
+      { q: '1. What does the marlin primarily symbolize in the novel?', opts: ['A. The dangers of living in a fishing village', 'B. Santiago\'s desire to become wealthy', 'C. Greatness, dignity, and meaningful challenges', 'D. The importance of avoiding difficult situations'], ans: 2, concept: 'Symbolism' },
+      { q: '2. How does Hemingway use external and internal conflict to develop Santiago\'s character?', opts: ['A. He shows Santiago struggling against nature while confronting personal doubts.', 'B. He presents Santiago as someone who avoids difficult decisions.', 'C. He suggests that Santiago\'s greatest enemy is Manolin.', 'D. He demonstrates that physical strength eliminates emotional suffering.'], ans: 0, concept: 'Internal and External Conflict' },
+      { q: '3. Why is Santiago\'s return without the marlin\'s flesh an example of situational irony?', opts: ['A. Santiago had never expected to catch a fish.', 'B. Manolin had warned Santiago not to enter the ocean.', 'C. The sharks had helped Santiago catch the marlin.', 'D. Santiago achieves an extraordinary accomplishment but loses its material reward.'], ans: 3, concept: 'Situational Irony' },
+      { q: '4. Which statement best explains how Santiago\'s relationship with Manolin contributes to the novel\'s themes?', opts: ['A. It demonstrates that young people should never question adults.', 'B. It emphasizes the importance of loyalty and respect beyond material success.', 'C. It suggests that friendship depends entirely on financial achievements.', 'D. It proves that Santiago cannot survive without constant assistance.'], ans: 1, concept: 'Theme and Characterization' },
+      { q: '5. A student argues that Santiago\'s journey represents failure because he returns without the marlin\'s flesh. Which response provides the strongest counterargument based on the novel\'s themes?', opts: ['A. Santiago succeeds because he demonstrates courage and preserves his dignity despite losing his catch.', 'B. Santiago fails because the sharks destroy the evidence of his accomplishment.', 'C. Santiago succeeds only because the villagers eventually recognize his abilities.', 'D. Santiago fails because he should have remained closer to shore.'], ans: 0, concept: 'Theme and Critical Evaluation' },
+      { q: '6. Imagine that Hemingway had ended the novel with Santiago returning home with the entire marlin. How would this change most significantly affect the story\'s central message?', opts: ['A. It would eliminate the importance of Santiago\'s relationship with Manolin.', 'B. It would demonstrate that the ocean is always predictable.', 'C. It would weaken the distinction between material victory and personal dignity.', 'D. It would suggest that Santiago had never experienced internal conflict.'], ans: 2, concept: 'Theme and Alternative Interpretation' }
+    ];
+
+    function renderActivity7() {
+      const container = document.getElementById('act7-container');
+      container.innerHTML = '';
+      readingQuestions.forEach((rq, i) => {
+        const div = document.createElement('div');
+        div.id = `act7-q-${i}`;
+        div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2';
+        div.innerHTML = `
+          <p class="font-bold text-sm sm:text-base">${rq.q}</p>
+          <div class="space-y-1.5 pl-1">
+            ${rq.opts.map((opt, oi) => `
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-sky-50 dark:hover:bg-slate-700/60 cursor-pointer text-sm">
+                <input type="radio" name="act7-r-${i}" value="${oi}" class="mt-0.5 accent-sky-600" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="act7-err-${i}" class="text-xs font-semibold hidden"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function checkActivity7() {
+      if (activityState[7].checked) return;
+      let score = 0;
+      readingQuestions.forEach((rq, i) => {
+        const checked = document.querySelector(`input[name="act7-r-${i}"]:checked`);
+        const box = document.getElementById(`act7-q-${i}`);
+        const err = document.getElementById(`act7-err-${i}`);
+        const val = checked ? Number(checked.value) : -1;
+        document.querySelectorAll(`input[name="act7-r-${i}"]`).forEach(r => r.disabled = true);
+        if (val === rq.ans) {
+          score++;
+          box.classList.add('state-correct');
+          err.textContent = `✓ Correct! (${rq.concept})`;
+          err.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+        } else {
+          box.classList.add('state-incorrect');
+          err.textContent = `✗ Correct Answer: ${rq.opts[rq.ans]} (${rq.concept})`;
+          err.className = 'text-xs font-semibold text-red-600 dark:text-red-400';
+        }
+      });
+      activityState[7].score = score;
+      activityState[7].checked = true;
+      document.getElementById('act7-check').disabled = true;
+      document.getElementById('act7-feedback').textContent = `Score: ${score}/6`;
+      document.getElementById('act7-feedback').className = 'text-sm font-bold text-sky-700 dark:text-sky-300';
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 8: SYNTAX (10 C1 Sentences) ====================
+    const syntaxSentences = [
+      'Santiago displayed remarkable endurance throughout the relentless struggle.',
+      'The enormous marlin tested the aging fisherman\'s unwavering resolve.',
+      'Manolin\'s steadfast loyalty transcended the village\'s harsh skepticism.',
+      'Hemingway\'s spare prose evokes profound emotional resonance.',
+      'Exhausted yet dignified, Santiago returned with only a skeleton.',
+      'The ocean serves as both adversary and sublime sanctuary.',
+      'Defeat never diminishes a soul fortified by authentic courage.',
+      'Sharks swiftly devoured the trophy he had painstakingly captured.',
+      'His blistered hands symbolized the inevitable cost of perseverance.',
+      'True nobility emerges when victory appears entirely unattainable.'
+    ];
+    let syntaxState = [];
+
+    function renderActivity8() {
+      const container = document.getElementById('act8-container');
+      container.innerHTML = '';
+      syntaxState = syntaxSentences.map(s => ({
+        target: s,
+        bank: shuffleArray(s.split(' ')),
+        answer: []
+      }));
+      syntaxState.forEach((_, i) => renderSyntaxRow(i, container));
+    }
+
+    function renderSyntaxRow(i, containerOverride) {
+      const parent = containerOverride || document.getElementById('act8-container');
+      let box = document.getElementById(`act8-row-${i}`);
+      if (!box) {
+        box = document.createElement('div');
+        box.id = `act8-row-${i}`;
+        box.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5';
+        parent.appendChild(box);
+      }
+      const st = syntaxState[i];
+      const locked = activityState[8].checked;
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-sky-700 dark:text-sky-300">Sentence ${i + 1}</span>
+          <button type="button" onclick="speakText(syntaxSentences[${i}])" class="px-3 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/60 hover:bg-sky-200 dark:hover:bg-sky-800 text-sky-800 dark:text-sky-200 text-xs font-bold transition">
+            🔊 Listen
+          </button>
+        </div>
+        <div id="act8-ans-${i}" class="min-h-[48px] p-2.5 rounded-xl bg-white dark:bg-slate-900 shiny-blue flex flex-wrap gap-2">
+          ${st.answer.length === 0 ? '<span class="text-xs text-slate-400 self-center">Click words below to build the sentence...</span>' : ''}
+          ${st.answer.map((w, wi) => `<button type="button" ${locked ? 'disabled' : `onclick="moveSyntaxWord(${i}, ${wi}, 'toBank')"`} class="word-tile ${locked ? 'locked' : ''} px-2.5 py-1 rounded-lg bg-blue-600 text-white text-sm font-semibold shadow-sm">${w}</button>`).join('')}
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${st.bank.map((w, wi) => `<button type="button" ${locked ? 'disabled' : `onclick="moveSyntaxWord(${i}, ${wi}, 'toAns')"`} class="word-tile ${locked ? 'locked' : ''} px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-medium border border-slate-300 dark:border-slate-600">${w}</button>`).join('')}
+        </div>
+        <div id="act8-err-${i}" class="text-xs font-semibold hidden"></div>
+      `;
+    }
+
+    function moveSyntaxWord(rowIdx, wordIdx, dir) {
+      if (activityState[8].checked) return;
+      const st = syntaxState[rowIdx];
+      if (dir === 'toAns') {
+        const [w] = st.bank.splice(wordIdx, 1);
+        st.answer.push(w);
+      } else {
+        const [w] = st.answer.splice(wordIdx, 1);
+        st.bank.push(w);
+      }
+      renderSyntaxRow(rowIdx);
+    }
+
+    function checkActivity8() {
+      if (activityState[8].checked) return;
+      activityState[8].checked = true;
+      let score = 0;
+      syntaxState.forEach((st, i) => {
+        renderSyntaxRow(i);
+        const ansBox = document.getElementById(`act8-ans-${i}`);
+        const err = document.getElementById(`act8-err-${i}`);
+        const built = st.answer.join(' ');
+        if (normalizeText(built) === normalizeText(st.target)) {
+          score++;
+          ansBox.classList.add('state-correct');
+          err.textContent = '✓ Correct sentence!';
+          err.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+        } else {
+          ansBox.classList.add('state-incorrect');
+          err.textContent = `✗ Correct order: ${st.target}`;
+          err.className = 'text-xs font-semibold text-red-600 dark:text-red-400';
+        }
+      });
+      activityState[8].score = score;
+      document.getElementById('act8-check').disabled = true;
+      document.getElementById('act8-feedback').textContent = `Score: ${score}/10`;
+      document.getElementById('act8-feedback').className = 'text-sm font-bold text-sky-700 dark:text-sky-300';
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 9: GENRE ====================
+    function checkActivity9() {
+      if (activityState[9].checked) return;
+      activityState[9].score = 1;
+      activityState[9].checked = true;
+      document.getElementById('act9-check').disabled = true;
+      document.getElementById('act9-feedback').textContent = '✓ Section reviewed and recorded (1/1).';
+      document.getElementById('act9-feedback').className = 'text-sm font-semibold text-emerald-600 dark:text-emerald-400';
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 10: CONFLICT AT CLIMAX ====================
+    function checkActivity10() {
+      if (activityState[10].checked) return;
+      const q1 = document.getElementById('act10-q1');
+      const q2 = document.getElementById('act10-q2');
+      let score = 0;
+      if (q1.value.trim().length >= 10) { score++; q1.classList.add('state-correct'); } else { q1.classList.add('state-incorrect'); }
+      if (q2.value.trim().length >= 10) { score++; q2.classList.add('state-correct'); } else { q2.classList.add('state-incorrect'); }
+      q1.disabled = true;
+      q2.disabled = true;
+      activityState[10].score = score;
+      activityState[10].checked = true;
+      document.getElementById('act10-check').disabled = true;
+      document.getElementById('act10-feedback').textContent = `Recorded: ${score}/2 thoughtful responses.`;
+      document.getElementById('act10-feedback').className = 'text-sm font-bold text-sky-700 dark:text-sky-300';
+      updateProgress();
+    }
+
+    // ==================== ACTIVITY 11: SAT VOCABULARY ====================
+    const satWords = [
+      'Affected', 'Affidavit', 'Affinity', 'Affirmation', 'Affluent',
+      'Affray', 'Affront', 'Agenda', 'Agglomerate', 'Aggrandize',
+      'Aggravate', 'Aggregate', 'Aggrieved', 'Aghast', 'Agile',
+      'Agnostic', 'Agrarian', 'Akimbo', 'Alacrity', 'Albeit'
+    ];
+
+    const satSentences = [
+      { s: 'The villager\'s voice sounded overly _____ when he mocked Santiago\'s long streak of bad luck.', ans: 'Affected' },
+      { s: 'The harbormaster requested a signed _____ confirming the exact length of the marlin skeleton.', ans: 'Affidavit' },
+      { s: 'Santiago felt a deep _____ for the majestic creature pulling his skiff across the sea.', ans: 'Affinity' },
+      { s: 'Manolin\'s daily visits served as a quiet _____ of his loyalty to the old fisherman.', ans: 'Affirmation' },
+      { s: 'Only the most _____ tourists at the terrace cafe could afford fresh lobster every afternoon.', ans: 'Affluent' },
+      { s: 'A noisy _____ broke out near the docks when two boats collided before dawn.', ans: 'Affray' },
+      { s: 'The fishermen considered the shark attack a cruel _____ to Santiago\'s hard-won triumph.', ans: 'Affront' },
+      { s: 'At the top of Manolin\'s morning _____ was fetching fresh sardines and coffee for Santiago.', ans: 'Agenda' },
+      { s: 'Thick storm clouds began to _____ on the northern horizon as evening approached.', ans: 'Agglomerate' },
+      { s: 'Unlike boastful sailors, Santiago never sought to _____ his reputation with tall tales.', ans: 'Aggrandize' },
+      { s: 'Pulling the rough hemp line only seemed to _____ the deep cuts across his palms.', ans: 'Aggravate' },
+      { s: 'The _____ weight of the marlin far exceeded anything the village had seen all year.', ans: 'Aggregate' },
+      { s: 'The _____ fisherman refused to let bitterness ruin his pride after losing the fish.', ans: 'Aggrieved' },
+      { s: 'The onlookers stood _____ as they measured the eighteen-foot skeleton tied to the boat.', ans: 'Aghast' },
+      { s: 'Despite his age, Santiago remained surprisingly _____ when balancing inside the rocking skiff.', ans: 'Agile' },
+      { s: 'Though respectful of tradition, the young boy was somewhat _____ about local sea superstitions.', ans: 'Agnostic' },
+      { s: 'Coastal families relied on fishing rather than _____ farming for their daily livelihood.', ans: 'Agrarian' },
+      { s: 'The harbor captain stood with his arms _____ , staring in disbelief at the empty hull.', ans: 'Akimbo' },
+      { s: 'Manolin ran to the shack with great _____ the moment he heard Santiago had returned.', ans: 'Alacrity' },
+      { s: 'Santiago achieved a profound moral victory, _____ without bringing home the marlin\'s meat.', ans: 'Albeit' }
+    ];
+
+    function renderActivity11() {
+      const bank = document.getElementById('sat-word-bank');
+      bank.innerHTML = '';
+      satWords.forEach(w => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => speakText(w);
+        btn.className = 'px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-sky-300 dark:border-sky-700 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-xs sm:text-sm font-semibold transition shadow-sm';
+        btn.innerHTML = `🔊 ${w}`;
+        bank.appendChild(btn);
+      });
+
+      const container = document.getElementById('act11-container');
+      container.innerHTML = '';
+      satSentences.forEach((item, i) => {
+        const distractors = shuffleArray(satWords.filter(w => w !== item.ans)).slice(0, 4);
+        const options = shuffleArray([item.ans, ...distractors]);
+        const parts = item.s.split('_____');
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm sm:text-base leading-relaxed';
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-sky-700 dark:text-sky-300 mr-1">${i + 1}.</span>
+            <span>${parts[0]}</span>
+            <select id="act11-sel-${i}" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white shiny-blue text-sm font-semibold">
+              <option value="">-- Choose word --</option>
+              ${options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+            <span>${parts[1]}</span>
+          </div>
+          <div id="act11-err-${i}" class="text-xs font-semibold mt-1.5 hidden"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function checkActivity11() {
+      if (activityState[11].checked) return;
+      let score = 0;
+      satSentences.forEach((item, i) => {
+        const sel = document.getElementById(`act11-sel-${i}`);
+        const err = document.getElementById(`act11-err-${i}`);
+        sel.disabled = true;
+        if (sel.value === item.ans) {
+          score++;
+          sel.classList.add('state-correct');
+          err.textContent = '✓ Correct!';
+          err.className = 'text-xs font-semibold mt-1.5 text-emerald-600 dark:text-emerald-400';
+        } else {
+          sel.classList.add('state-incorrect');
+          err.textContent = `✗ Correct word: ${item.ans}`;
+          err.className = 'text-xs font-semibold mt-1.5 text-red-600 dark:text-red-400';
+        }
+      });
+      activityState[11].score = score;
+      activityState[11].checked = true;
+      document.getElementById('act11-check').disabled = true;
+      document.getElementById('act11-feedback').textContent = `Score: ${score}/20`;
+      document.getElementById('act11-feedback').className = 'text-sm font-bold text-sky-700 dark:text-sky-300';
+      updateProgress();
+    }
+
+    // ==================== RESULTS DASHBOARD ====================
+    function openResults() {
+      goToSection(12);
+      const name = document.getElementById('student-name').value.trim() || 'Student (Name Not Entered)';
+      const date = document.getElementById('student-date').value || 'Date Not Selected';
+      document.getElementById('res-name').textContent = name;
+      document.getElementById('res-date').textContent = date;
+
+      let totalScore = 0;
+      let totalMax = 0;
+      let checkedCount = 0;
+      let strongest = { name: '—', pct: -1 };
+
+      const colors = [
+        'from-sky-400 to-blue-600',
+        'from-indigo-400 to-purple-600',
+        'from-emerald-400 to-teal-600',
+        'from-amber-400 to-orange-600',
+        'from-rose-400 to-pink-600',
+        'from-cyan-400 to-sky-600'
+      ];
+
+      const barsContainer = document.getElementById('res-bars');
+      barsContainer.innerHTML = '';
+
+      for (let i = 1; i <= 11; i++) {
+        const st = activityState[i];
+        totalScore += st.score;
+        totalMax += st.max;
+        if (st.checked) checkedCount++;
+        const pct = st.max > 0 ? Math.round((st.score / st.max) * 100) : 0;
+        if (st.checked && pct > strongest.pct) strongest = { name: `Act ${i}`, pct };
+
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700';
+        row.innerHTML = `
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+            <span>Activity ${i}: ${st.name} ${st.checked ? '' : '<span class="text-slate-400 font-normal">(Not checked yet)</span>'}</span>
+            <span>${st.score}/${st.max} (${pct}%)</span>
+          </div>
+          <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div class="bar-fill h-full bg-gradient-to-r ${colors[(i - 1) % colors.length]} rounded-full" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        barsContainer.appendChild(row);
+      }
+
+      const overallPct = totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0;
+      const circumference = 314.16;
+      const offset = circumference - (overallPct / 100) * circumference;
+      setTimeout(() => { document.getElementById('res-donut').style.strokeDashoffset = offset; }, 80);
+
+      document.getElementById('res-pct').textContent = `${overallPct}%`;
+      document.getElementById('res-fraction').textContent = `${totalScore} / ${totalMax} points`;
+      document.getElementById('res-completed').textContent = `${checkedCount}/11`;
+      document.getElementById('res-strongest').textContent = strongest.pct >= 0 ? `${strongest.name} (${strongest.pct}%)` : '—';
+
+      let grade = 'F';
+      let msg = 'Keep going! Complete the remaining activities and review Mr. Rocha’s Past Perfect guide to boost your score.';
+      if (overallPct >= 90) { grade = 'A'; msg = 'Outstanding mastery! Like Santiago’s perseverance, your command of the Past Perfect tense and literary analysis is truly admirable.'; }
+      else if (overallPct >= 80) { grade = 'B'; msg = 'Great work! You have a solid grasp of the Past Perfect tense, reading comprehension, and vocabulary. A little targeted practice will bring you to 100%.'; }
+      else if (overallPct >= 70) { grade = 'C'; msg = 'Good effort! You are building confidence with the Past Perfect. Focus on the recommendations below to strengthen weaker areas.'; }
+      else if (overallPct >= 60) { grade = 'D'; msg = 'Solid start! Review the Past Perfect formula (had + past participle) and complete all unchecked sections to improve your score.'; }
+      document.getElementById('res-grade').textContent = grade;
+      document.getElementById('res-message').textContent = msg;
+
+      // 8 Dynamic Specific Recommendations
+      const recs = [
+        activityState[4].score < 16 ? 'Review the Past Perfect formula (had + past participle) and practice irregular V3 verbs from Activity 4.' : 'Maintain your excellent Past Perfect accuracy in Activity 4 by writing original sentences about your own week.',
+        activityState[3].score < 7 ? 'Re-read the B2 dialogue in Activity 3 and focus on time markers like "before," "after," and "by the time."' : 'Use B2 conversational markers like those in Activity 3 when speaking about past timelines with classmates.',
+        activityState[5].score < 6 ? 'Replay Audio1–Audio8 in Activity 5 while shadowing aloud to catch weak forms of "had" and contractions.' : 'Your listening transcription in Activity 5 is strong—challenge yourself by dictating news clips at natural speed.',
+        activityState[7].score < 5 ? 'In Activity 7, revisit symbolism, situational irony, and internal vs. external conflict inside the book review.' : 'Your literary comprehension in Activity 7 is sharp—try applying these concepts to another short story or novella.',
+        activityState[8].score < 8 ? 'Use the 🔊 Listen buttons in Activity 8 to practice C1 word order and adverbial placement.' : 'Excellent C1 syntax in Activity 8! Try incorporating participial phrases like "Exhausted yet dignified" into essays.',
+        activityState[11].score < 16 ? 'Click each speaker icon in Activity 11’s SAT Word Bank and create flashcards for words you missed.' : 'Impressive SAT vocabulary mastery in Activity 11! Try using 3 new words like "alacrity" or "albeit" in your next essay.',
+        (activityState[1].score < 5 || activityState[2].score < 3) ? 'Expand your written summaries in Activities 1 & 2 to meet the full sentence count using cohesive connectors.' : 'Your video and image summaries are complete and well-structured—aim to include even more C1 vocabulary.',
+        checkedCount < 11 ? `You have checked ${checkedCount} of 11 activities. Return to any unchecked sections to finish and maximize your score.` : 'Congratulations on completing all 11 activities! Print your results report for Mr. Rocha’s class records.'
+      ];
+
+      const recBox = document.getElementById('res-recs');
+      recBox.innerHTML = '';
+      recs.forEach((text, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-gradient-to-r from-sky-50 to-white dark:from-slate-800 dark:to-slate-800/60 border border-sky-200 dark:border-slate-700 text-sm flex items-start gap-2.5';
+        card.innerHTML = `<span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${text}</span>`;
+        recBox.appendChild(card);
+      });
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('mrRochaTheme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      const savedName = localStorage.getItem('mrRochaName');
+      const savedDate = localStorage.getItem('mrRochaDate');
+      if (savedName) document.getElementById('student-name').value = savedName;
+      if (savedDate) document.getElementById('student-date').value = savedDate;
+
+      buildStepper();
+      renderActivity3();
+      renderActivity4();
+      renderActivity5();
+      resetPuzzle();
+      renderActivity7();
+      renderActivity8();
+      renderActivity11();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
